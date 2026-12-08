@@ -32,10 +32,20 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Protected routes
 Route::middleware('auth')->group(function () {
 
-    // Student routes
-    Route::resource('students', StudentController::class);
 
-    // Course routes
+// Student data route for Fetch API search and pagination.
+Route::get('/students/data', [StudentController::class, 'data'])
+    ->name('students.data');
+
+// Student resource routes.
+Route::resource('students', StudentController::class);
+    // Course search route
+    Route::get(
+        '/courses/search',
+        [CourseController::class, 'search']
+    )->name('courses.search');
+
+    // Course resource route
     Route::resource('courses', CourseController::class);
 
 });
