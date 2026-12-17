@@ -1,49 +1,83 @@
 
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+        <h1 class="text-2xl font-bold text-gray-800">
+            Students
+        </h1>
+
+        <a href="{{ route('students.create') }}"
+           class="inline-block rounded-md bg-blue-600 px-4 py-2 text-center text-white hover:bg-blue-700">
+            Create Student
+        </a>
+
+    </div>
 
     <!-- Search students -->
-    <input
-        type="text"
-        id="student-search"
-        placeholder="Search students by name..."
-    >
-
-    <a href="{{ route('students.create') }}" class="btn">
-        Create Student
-    </a>
+    <div class="mb-6">
+        <input
+            type="text"
+            id="student-search"
+            placeholder="Search students by name..."
+            class="w-full rounded-md border border-gray-300 bg-white px-4 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:max-w-md"
+        >
+    </div>
 
     <!-- Student table -->
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="overflow-x-auto rounded-lg bg-white shadow-md">
 
-        <tbody id="student-table-body">
-            <tr>
-                <td colspan="5">Loading students...</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="w-full text-left text-sm text-gray-700">
+
+            <thead class="bg-gray-100 text-xs uppercase text-gray-600">
+                <tr>
+                    <th class="px-4 py-3">ID</th>
+                    <th class="px-4 py-3">Name</th>
+                    <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">Phone</th>
+                    <th class="px-4 py-3">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="student-table-body" class="divide-y divide-gray-200">
+
+                <tr>
+                    <td colspan="5" class="px-4 py-6 text-center text-gray-500">
+                        Loading students...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
 
     <!-- Pagination -->
-    <div style="margin-top: 20px;">
-        <button type="button" id="previous-page" disabled>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+
+        <button
+            type="button"
+            id="previous-page"
+            disabled
+            class="rounded-md bg-gray-200 px-4 py-2 text-gray-700 hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
+        >
             Previous
         </button>
 
-        <span id="page-info">Page 1 of 1</span>
+        <span id="page-info" class="text-sm font-medium text-gray-700">
+            Page 1 of 1
+        </span>
 
-        <button type="button" id="next-page" disabled>
+        <button
+            type="button"
+            id="next-page"
+            disabled
+            class="rounded-md bg-gray-200 px-4 py-2 text-gray-700 hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
+        >
             Next
         </button>
+
     </div>
 
     <!-- CSRF token for delete forms -->
@@ -111,7 +145,7 @@
 
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="5">
+                        <td colspan="5" class="px-4 py-6 text-center text-red-600">
                             Unable to load students. Please try again.
                         </td>
                     </tr>
@@ -138,7 +172,9 @@
             if (students.length === 0) {
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="5">No students found.</td>
+                        <td colspan="5" class="px-4 py-6 text-center text-gray-500">
+                            No students found.
+                        </td>
                     </tr>
                 `;
                 return;
@@ -149,20 +185,29 @@
             students.forEach(student => {
 
                 html += `
-                    <tr>
-                        <td>${escapeHTML(student.id)}</td>
-                        <td>${escapeHTML(student.name)}</td>
-                        <td>${escapeHTML(student.email)}</td>
-                        <td>${escapeHTML(student.phone)}</td>
+                    <tr class="hover:bg-gray-50">
 
-                        <td>
-                            <a href="${escapeHTML(student.show_url)}">View</a>
+                        <td class="px-4 py-3">${escapeHTML(student.id)}</td>
+                        <td class="px-4 py-3 font-medium text-gray-900">${escapeHTML(student.name)}</td>
+                        <td class="px-4 py-3">${escapeHTML(student.email)}</td>
+                        <td class="px-4 py-3">${escapeHTML(student.phone)}</td>
 
-                            <a href="${escapeHTML(student.edit_url)}">Edit</a>
+                        <td class="px-4 py-3 whitespace-nowrap">
+
+                            <a href="${escapeHTML(student.show_url)}"
+                               class="mr-2 text-blue-600 hover:underline">
+                                View
+                            </a>
+
+                            <a href="${escapeHTML(student.edit_url)}"
+                               class="mr-2 text-yellow-600 hover:underline">
+                                Edit
+                            </a>
 
                             <form action="${escapeHTML(student.delete_url)}"
                                   method="POST"
-                                  style="display:inline">
+                                  class="inline"
+                                  onsubmit="return confirm('Are you sure you want to delete this student?')">
 
                                 <input type="hidden"
                                        name="_token"
@@ -172,8 +217,15 @@
                                        name="_method"
                                        value="DELETE">
 
-                                <button type="submit">Delete</button>
+                                <button
+                                    type="submit"
+                                    class="rounded-md bg-red-600 px-3 py-1 text-white hover:bg-red-700"
+                                >
+                                    Delete
+                                </button>
+
                             </form>
+
                         </td>
                     </tr>
                 `;
